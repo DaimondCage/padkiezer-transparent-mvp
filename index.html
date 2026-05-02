@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Padkiezer Transparent MVP</title>
+    <meta
+      name="description"
+      content="A transparency-first study-path advisor for international students in Flanders."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div>
+          <p class="eyebrow">Transparent Beta · Flanders · Reviewed May 2, 2026</p>
+          <h1>Padkiezer</h1>
+          <p class="lede">
+            A minimum viable transparent study-path advisor for international students
+            choosing their next move in Flanders.
+          </p>
+        </div>
+        <div class="header-badges">
+          <span class="badge badge-quiet">No AI in ranking</span>
+          <span class="badge badge-quiet">Official links only</span>
+          <span class="badge badge-quiet">Smaller path set, stronger evidence</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">What changed</p>
+            <h2>This version explains itself.</h2>
+            <p>
+              The old style of career quiz gives polished answers without showing enough proof.
+              This MVP does the opposite: it uses a visible scoring model, a smaller set of
+              better-supported paths, and direct links to official Flemish sources.
+            </p>
+            <div class="hero-points">
+              <div>
+                <strong>What it does</strong>
+                <span>Ranks supported paths using visible rules.</span>
+              </div>
+              <div>
+                <strong>What it does not do</strong>
+                <span>It does not guess with free-text AI or invent evidence.</span>
+              </div>
+            </div>
+          </div>
+          <aside class="trust-panel">
+            <h3>How this MVP decides</h3>
+            <ol class="trust-list">
+              <li>Your answers are scored locally in the browser.</li>
+              <li>Each path has a visible fit profile and constraint penalties.</li>
+              <li>Every recommendation shows the official sources behind it.</li>
+              <li>We leave out weakly supported paths instead of pretending certainty.</li>
+            </ol>
+            <p class="microcopy">
+              Salary estimates are intentionally excluded for now. The official Statbel wage page
+              is useful context, but it is broad, delayed, and has sector coverage caveats.
+            </p>
+          </aside>
+        </section>
+
+        <section class="form-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Step 1</p>
+            <h2>Build your transparent report</h2>
+            <p>
+              Answer six grounded questions. Then the site will show your top paths, why they
+              matched, what lowered other paths, and which official pages to verify next.
+            </p>
+          </div>
+
+          <form id="advisorForm" class="advisor-form">
+            <fieldset>
+              <legend>1. What is the closest to your background before or during your prep year?</legend>
+              <div class="option-grid two-col" data-group="background">
+                <label class="choice-card">
+                  <input type="radio" name="background" value="science_health" required />
+                  <span>Science / Health</span>
+                  <small>Biology, health, chemistry, care-related studies</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="background" value="it_digital" />
+                  <span>IT / Digital</span>
+                  <small>Computers, coding, systems, digital tools</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="background" value="engineering_math" />
+                  <span>Engineering / Maths</span>
+                  <small>Technical problem solving, quantitative work</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="background" value="humanities_social" />
+                  <span>Humanities / Social Sciences</span>
+                  <small>History, literature, politics, law-adjacent topics</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="background" value="business_admin" />
+                  <span>Business / Administration</span>
+                  <small>Management, commerce, planning, finance</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="background" value="design_creative" />
+                  <span>Design / Creative</span>
+                  <small>Spatial thinking, visual work, making and design</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="background" value="care_education" />
+                  <span>Care / Education</span>
+                  <small>Teaching, guidance, community, support roles</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="background" value="fresh_start" />
+                  <span>Fresh start</span>
+                  <small>No strong prior track yet, or changing direction</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Which work environments genuinely suit you? Pick up to 3.</legend>
+              <div class="option-grid three-col" data-limit="3">
+                <label class="choice-card">
+                  <input type="checkbox" name="environment" value="people" />
+                  <span>People-facing</span>
+                  <small>Teaching, care, advice, service, client interaction</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="environment" value="desk_digital" />
+                  <span>Desk / Digital</span>
+                  <small>Computer-heavy, analytical, office or remote work</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="environment" value="lab_technical" />
+                  <span>Lab / Technical</span>
+                  <small>Testing, systems, engineering, research, precision</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="environment" value="outdoors_site" />
+                  <span>Outdoors / Site-based</span>
+                  <small>Fieldwork, construction, site coordination, practical tasks</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="environment" value="creative_spatial" />
+                  <span>Creative / Spatial</span>
+                  <small>Design, layout, concepts, visual or physical space</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="environment" value="organized_operations" />
+                  <span>Organized / Operational</span>
+                  <small>Planning, systems, structure, keeping things moving</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="slider-fieldset">
+              <legend>3. How comfortable are you with maths and technical subjects?</legend>
+              <div class="slider-meta">
+                <span>Avoid it if possible</span>
+                <strong id="mathOutput">Comfortable with the basics</strong>
+                <span>One of my strengths</span>
+              </div>
+              <input
+                id="mathLevel"
+                name="mathLevel"
+                type="range"
+                min="1"
+                max="10"
+                value="5"
+              />
+            </fieldset>
+
+            <fieldset>
+              <legend>4. What route length are you open to after your prep year?</legend>
+              <div class="option-grid three-col" data-group="duration">
+                <label class="choice-card">
+                  <input type="radio" name="duration" value="practical" required />
+                  <span>Practical route</span>
+                  <small>Shorter, more direct, professionally oriented if possible</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="duration" value="long_university" />
+                  <span>Longer university route</span>
+                  <small>I can invest in a longer academic path</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="duration" value="open" />
+                  <span>Open</span>
+                  <small>Show the best-supported path, even if it takes longer</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>5. What matters most to you? Pick up to 3.</legend>
+              <div class="option-grid three-col" data-limit="3">
+                <label class="choice-card">
+                  <input type="checkbox" name="priority" value="job_security" />
+                  <span>Job security</span>
+                  <small>I want a field with durable demand</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="priority" value="meaning_impact" />
+                  <span>Meaning / impact</span>
+                  <small>I want the work to matter to people or society</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="priority" value="earning_growth" />
+                  <span>Earning growth</span>
+                  <small>I care about long-term income growth</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="priority" value="work_life_balance" />
+                  <span>Work-life balance</span>
+                  <small>I want a more predictable personal rhythm</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="priority" value="promotion_growth" />
+                  <span>Advancement</span>
+                  <small>I want a field with room to move up</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="priority" value="intellectual_challenge" />
+                  <span>Intellectual challenge</span>
+                  <small>I like complexity, hard problems, and learning curves</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="priority" value="creativity" />
+                  <span>Creativity</span>
+                  <small>I need some room for design, ideas, or expression</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>6. Which constraints should this report take seriously? Pick any that apply.</legend>
+              <div class="option-grid two-col">
+                <label class="choice-card">
+                  <input type="checkbox" name="constraint" value="avoid_shift_work" />
+                  <span>Avoid shift-heavy work</span>
+                  <small>Nights, rotating schedules, weekend pressure are a bad fit</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="constraint" value="avoid_regulated_professions" />
+                  <span>Avoid highly regulated routes</span>
+                  <small>I want fewer recognition or professional-access hurdles</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="constraint" value="need_english_friendly_start" />
+                  <span>Need an English-friendlier start</span>
+                  <small>I may need more time before I can handle a Dutch-heavy route</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="constraint" value="avoid_outdoor_physical" />
+                  <span>Avoid outdoor or physical site work</span>
+                  <small>I prefer indoor settings and lighter physical demands</small>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="constraint" value="prefer_predictable_schedule" />
+                  <span>Prefer a predictable schedule</span>
+                  <small>Regularity matters more than excitement or urgency</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="cta-row">
+              <button type="submit" class="primary-button">Build my transparent report</button>
+              <button type="button" class="secondary-button" id="printReport">Print report</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="results-panel" id="resultsPanel" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">Step 2</p>
+            <h2>Your transparent report</h2>
+            <p id="summaryText"></p>
+          </div>
+
+          <div class="report-strip">
+            <div>
+              <span class="strip-label">Ranking method</span>
+              <strong>Rule-based and local</strong>
+            </div>
+            <div>
+              <span class="strip-label">Evidence rule</span>
+              <strong>Official links only</strong>
+            </div>
+            <div>
+              <span class="strip-label">Generated</span>
+              <strong id="generatedTime">-</strong>
+            </div>
+          </div>
+
+          <div class="scoreboard-card">
+            <div class="scoreboard-heading">
+              <h3>All supported paths</h3>
+              <p>
+                Higher bars mean stronger fit inside this MVP. Lower bars are explained, not hidden.
+              </p>
+            </div>
+            <div id="scoreboard" class="scoreboard"></div>
+          </div>
+
+          <div id="topResults" class="top-results"></div>
+
+          <div class="explain-grid">
+            <article class="explain-card">
+              <h3>Why some paths ranked lower</h3>
+              <div id="lowerRankedList" class="stack-list"></div>
+            </article>
+            <article class="explain-card">
+              <h3>What this report still cannot do</h3>
+              <ul class="plain-list">
+                <li>It does not score free-text motivations yet.</li>
+                <li>It does not generate salary promises or “AI-proof” labels.</li>
+                <li>It does not replace checking admission, language, or recognition requirements.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="limits-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Scope control</p>
+            <h2>What we intentionally left out of this MVP</h2>
+            <p>
+              Trust gets stronger when the product admits its limits. These areas stay out until the
+              evidence layer is richer.
+            </p>
+          </div>
+          <div class="limit-grid">
+            <article class="limit-card">
+              <h3>Law</h3>
+              <p>
+                Too much depends on regulation, language, and longer qualification pathways to
+                rank honestly with this lighter evidence set.
+              </p>
+            </article>
+            <article class="limit-card">
+              <h3>Psychology</h3>
+              <p>
+                The route logic is too postgraduate-heavy and varied to present as a quick,
+                reliable recommendation yet.
+              </p>
+            </article>
+            <article class="limit-card">
+              <h3>Generic data science</h3>
+              <p>
+                The official evidence layer is weaker and blurrier here than for cleaner
+                shortage-linked tracks like nursing, teaching, social work, and construction.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="source-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Source library</p>
+            <h2>Official pages used in this MVP</h2>
+            <p>
+              Every recommendation points back to this library. Sources were last checked on
+              <strong>May 2, 2026</strong>.
+            </p>
+          </div>
+          <div id="sourceLibrary" class="source-library"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
